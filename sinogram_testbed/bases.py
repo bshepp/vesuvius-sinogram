@@ -71,7 +71,7 @@ class BicubicBSplineBasis(Basis):
 
 # Cull fitted coefficients below this relative magnitude before evaluation
 # and projection. 1e-6 sits ~30x above the CG solver's observed coefficient
-# noise floor (rtol=1e-8 leaves ~1e-8-relative noise in far-field
+# noise floor (rtol=1e-8 leaves ~3e-8-relative noise in far-field
 # coefficients, which never decay to exact zero for a truncated-kernel
 # collocation solve), while the induced field error (< ~5e-5 relative)
 # stays far below every metric tolerance in this package.
