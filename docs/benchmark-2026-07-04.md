@@ -26,8 +26,9 @@ written 00:26 — within the 1-hour budget; no parameter deviations).
 - **Ground-truth resolution floor:** GT `d_min` = 2.0 voxels on
   parallel sheets, at the profile-overlap limit expected for FWHM-1.5
   Gaussian profiles (~1.5–2 voxels). At sub-voxel separations, the
-  resolvability fraction and SIR are NaN for d ≤ 1.5 (no separable
-  angles at those separations); HF-retention is NaN only for d ≤ 0.5
+  resolvability fraction and SIR are NaN for d ≤ 1.5 on the
+  constant-separation geometries (no separable angles); HF-retention
+  is NaN only for d ≤ 0.5
   (frequency band above detector Nyquist) and is finite at d = 0.75
   for every basis. At those sub-voxel separations only the
   reconstruction-fidelity metric (`rel_l2`) discriminates between
@@ -36,9 +37,11 @@ written 00:26 — within the 1-hour budget; no parameter deviations).
   d ≤ 1.0, lower is better): Gaussian RBF w=1.0 best
   (0.009–0.027 across geometries), then w=0.75, Wendland r=2.5, and
   w=0.5; grid bases (bilinear, bicubic) are 1–2 orders of magnitude
-  worse (0.20–0.97) on parallel/converging/crossing, though on arcs
-  the grid bases are better than gauss_rbf_w1.5; gauss_rbf_w1.5 is
-  worst on three of four geometries (failed convergence).
+  worse than the converged RBFs on every geometry (rel_l2 0.20–0.47
+  on parallel/converging/crossing; 0.96–0.97 on arcs);
+  gauss_rbf_w1.5 is worst on three of four geometries (failed
+  convergence) — on arcs even unconverged w1.5 sits below the grid
+  bases.
   `rel_l2` is exactly 0 on all ground-truth rows, as required.
 - **Bilinear on arcs:** bilinear is the only basis whose two-peak
   `d_min` is NaN on the arcs geometry (never reaches the 0.8
