@@ -65,12 +65,22 @@ def test_ground_truth_resolvability_wide_vs_touching():
 
 def test_sir_increases_with_separation():
     sirs = []
-    for d in (1.0, 2.0, 3.0):
+    # separations must exceed the separability gate (~FWHM-limited peak
+    # widths); sub-FWHM d yields no separable angles and NaN SIR by design
+    for d in (2.0, 3.0, 4.0):
         _, sheets, _ = _gt(d)
         mask, _ = separability(sheets, GEO.bin_centers)
         s0, s1 = sir_db(sheets, sheets, mask, GEO.bin_centers, fwhm=1.5)
         sirs.append(s0)
     assert sirs[0] < sirs[1] < sirs[2]
+
+
+def test_sir_nan_when_no_separable_angles():
+    _, sheets, _ = _gt(1.0)  # sub-FWHM separation: no separable angles
+    mask, _ = separability(sheets, GEO.bin_centers)
+    assert not mask.any()
+    s0, s1 = sir_db(sheets, sheets, mask, GEO.bin_centers, fwhm=1.5)
+    assert np.isnan(s0) and np.isnan(s1)
 
 
 def test_fidelity_identity_and_scale():
