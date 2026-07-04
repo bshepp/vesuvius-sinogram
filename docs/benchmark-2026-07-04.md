@@ -13,8 +13,10 @@ written 00:26 — within the 1-hour budget; no parameter deviations).
   `crossing`) at every separation (0.25, 0.5, 0.75, 1.0, 1.5, 2.0,
   3.0). All other bases converged on every cell. The w=1.5 rows are
   retained in the results but should be read with that caveat; the
-  basis also shows the worst `rel_l2` of any representation, consistent
-  with a failed fit rather than a physical result.
+  basis shows the worst `rel_l2` of any representation on three of
+  four geometries (parallel, converging, crossing), consistent with a
+  failed fit rather than a physical result; on the arcs geometry, the
+  grid bases (bilinear, bicubic) are worse.
 - **Converging geometry:** `d_min` is NaN for **all** representations
   *including ground truth*. The maximum resolvability fraction there is
   0.25 for every basis, below the 0.8 threshold — the short local sheet
@@ -23,16 +25,20 @@ written 00:26 — within the 1-hour budget; no parameter deviations).
   basis defect.
 - **Ground-truth resolution floor:** GT `d_min` = 2.0 voxels on
   parallel sheets, at the profile-overlap limit expected for FWHM-1.5
-  Gaussian profiles (~1.5–2 voxels). Sub-voxel separations do not
-  resolve as two peaks for any representation (resolvability fraction /
-  SIR / HF-retention are NaN there); at those separations only the
+  Gaussian profiles (~1.5–2 voxels). At sub-voxel separations, the
+  resolvability fraction and SIR are NaN for d ≤ 1.5 (no separable
+  angles at those separations); HF-retention is NaN only for d ≤ 0.5
+  (frequency band above detector Nyquist) and is finite at d = 0.75
+  for every basis. At those sub-voxel separations only the
   reconstruction-fidelity metric (`rel_l2`) discriminates between
   bases, which is by design.
 - **Fidelity ranking at sub-voxel separations** (mean `rel_l2` over
   d ≤ 1.0, lower is better): Gaussian RBF w=1.0 best
   (0.009–0.027 across geometries), then w=0.75, Wendland r=2.5, and
   w=0.5; grid bases (bilinear, bicubic) are 1–2 orders of magnitude
-  worse (0.20–0.97); gauss_rbf_w1.5 worst (failed convergence).
+  worse (0.20–0.97) on parallel/converging/crossing, though on arcs
+  the grid bases are better than gauss_rbf_w1.5; gauss_rbf_w1.5 is
+  worst on three of four geometries (failed convergence).
   `rel_l2` is exactly 0 on all ground-truth rows, as required.
 - **Bilinear on arcs:** bilinear is the only basis whose two-peak
   `d_min` is NaN on the arcs geometry (never reaches the 0.8
@@ -92,6 +98,12 @@ written 00:26 — within the 1-hour budget; no parameter deviations).
 | parallel | gauss_rbf_w1.5 | 3.0 |
 | parallel | ground_truth | 2.0 |
 | parallel | wendland_r2.5 | 3.0 |
+
+Two important caveats on this table:
+
+1. Ground truth's parallel d_min = 2.0 rests on a single separable angle (n_separable = 1 in the CSV), so the ground-truth-vs-bases distinction at d = 2.0 hinges on one angle resolving.
+
+2. The converged bases "tie" at d_min = 3.0 only because no separation is swept between 2.0 and 3.0 — each basis's true d_min lies somewhere in (2.0, 3.0].
 
 ## Figures
 

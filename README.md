@@ -111,7 +111,7 @@ This project builds on the surface detection work in
 
 ## Status
 
-**Pre-development.** No code has been written yet. The current research
+**Phase 1 (synthetic testbed) implemented.** The current research
 direction is captured in
 [vesuvius_pipeline_v3.md](vesuvius_pipeline_v3.md), which supersedes the
 whole-volume segmentation framing above where the two differ: targeted
