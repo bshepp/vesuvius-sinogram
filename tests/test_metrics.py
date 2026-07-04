@@ -106,3 +106,15 @@ def test_fbp_reconstructs_phantom():
     # peak of reconstruction sits on the sheets, not elsewhere
     iy, ix = np.unravel_index(np.argmax(rec), rec.shape)
     assert truth[iy, ix] > 0.3 * truth.max()
+
+
+def test_fbp_amplitude_invariant_to_detector_pitch():
+    ph, _, total = _gt(3.0)
+    fine = ParallelGeometry(n_angles=60, n_bins=193, r_max=48.0)  # pitch 0.5
+    rec_coarse = fbp_reconstruct(total, GEO, GRID)
+    rec_fine = fbp_reconstruct(quadrature_project(ph.evaluate, fine), fine, GRID)
+    ratio = rec_fine.max() / rec_coarse.max()
+    # halving detector pitch must not rescale the reconstruction: correct
+    # behavior gives ~1.26 (band-limit recovery of the FWHM-1.5 peak),
+    # while the removed 1/pitch double-normalization would give ~2.53
+    assert 0.8 < ratio < 1.4

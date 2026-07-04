@@ -107,9 +107,12 @@ def fbp_reconstruct(sino, geometry: ParallelGeometry, grid: Grid) -> np.ndarray:
     """Ramp-filter FBP matched to this package's conventions."""
     pitch = geometry.bin_pitch
     freqs = np.fft.rfftfreq(geometry.n_bins, pitch)
+    # |freqs| from rfftfreq already carries the 1/pitch scale, and the
+    # continuous-FT pitch factors cancel against irfft's 1/N -- an extra
+    # division by pitch here would double-count it.
     filtered = np.fft.irfft(
         np.fft.rfft(sino, axis=1) * np.abs(freqs), n=geometry.n_bins, axis=1
-    ) / pitch
+    )
     pts = grid.sample_points()
     rec = np.zeros((grid.n, grid.n))
     for k, th in enumerate(geometry.angles):
