@@ -80,3 +80,60 @@ def apply_poisson_noise(sino: np.ndarray, i0: float, rng: np.random.Generator) -
     if not np.all(np.isfinite(noisy)):
         raise FloatingPointError("non-finite values in noisy sinogram")
     return noisy
+
+
+def project_centers_1d(centers, coeffs, footprint, half_extent, geometry):
+    """Exact sinogram of a sum of radial kernels via 1D center projection.
+
+    For each angle, t_j = centers . omega; each center deposits
+    coeff_j * footprint(|r - t_j|) into detector bins within half_extent.
+    """
+    bins = geometry.bin_centers
+    pitch = geometry.bin_pitch
+    h = int(np.ceil(half_extent / pitch))
+    offsets = np.arange(-h, h + 1)
+    sino = np.zeros((geometry.n_angles, geometry.n_bins))
+    for k, th in enumerate(geometry.angles):
+        omega = np.array([np.cos(th), np.sin(th)])
+        t = centers @ omega
+        i0 = np.rint((t - bins[0]) / pitch).astype(int)
+        idx = i0[:, None] + offsets[None, :]
+        valid = (idx >= 0) & (idx < geometry.n_bins)
+        idx_c = np.clip(idx, 0, geometry.n_bins - 1)
+        d = np.abs(bins[idx_c] - t[:, None])
+        contrib = coeffs[:, None] * footprint(d) * ((d <= half_extent) & valid)
+        np.add.at(sino[k], idx_c.ravel(), contrib.ravel())
+    if not np.all(np.isfinite(sino)):
+        raise FloatingPointError("non-finite values in analytic RBF sinogram")
+    return sino
+
+
+def gaussian_chord_footprint(sigma: float):
+    const = np.sqrt(2.0 * np.pi) * sigma
+
+    def footprint(d: np.ndarray) -> np.ndarray:
+        return const * np.exp(-np.asarray(d) ** 2 / (2.0 * sigma**2))
+
+    return footprint, 4.0 * sigma
+
+
+def wendland_chord_footprint(radius: float, n_tab: int = 8192, gl_pts: int = 200):
+    """Tabulated chord integral F(d) = ∫ phi(sqrt(d^2+s^2)) ds of Wendland C2."""
+
+    def phi(r):
+        q = np.asarray(r, dtype=float) / radius
+        return np.where(q < 1.0, (1.0 - q) ** 4 * (4.0 * q + 1.0), 0.0)
+
+    d_tab = np.linspace(0.0, radius, n_tab)
+    x, w = np.polynomial.legendre.leggauss(gl_pts)
+    smax = np.sqrt(np.maximum(radius**2 - d_tab**2, 0.0))
+    # chord is symmetric: integrate s in [-smax, smax] via GL on [-1, 1]
+    rr = np.hypot(d_tab[:, None], smax[:, None] * x[None, :])
+    f_tab = smax * np.sum(w[None, :] * phi(rr), axis=1)
+
+    def footprint(d: np.ndarray) -> np.ndarray:
+        d = np.asarray(d, dtype=float)
+        out = np.interp(d, d_tab, f_tab, right=0.0)
+        return np.where(d <= radius, out, 0.0)
+
+    return footprint, radius

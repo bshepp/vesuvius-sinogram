@@ -61,6 +61,17 @@ The pivotal choice is how to forward-project a continuous field.
   want differentiability, so the projector consumes a pure
   "evaluate field at points" callable to keep a torch port drop-in.
 
+**Amendment (2026-07-03, planning):** For the RBF bases the sinogram is
+computed exactly without quadrature: a fitted RBF field is a weighted sum
+of radial kernels, and a radial kernel's line integral depends only on the
+center-to-ray distance (closed form for the Gaussian; one-time tabulated
+chord integral for Wendland). This is still continuous mathematics — no
+rasterization — roughly 100× faster than quadrature, and doubles as an
+independent oracle for the quadrature projector (both paths must agree on
+the same fitted field; asserted in tests). Benchmark runs use a 250-angle
+profile (geometry default remains 500); all run parameters are recorded in
+the results header.
+
 ## Conventions
 
 - Field domain: the square `[-N/2, N/2]²` in voxel units, `N = 256`.

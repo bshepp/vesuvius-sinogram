@@ -14,7 +14,12 @@ from scipy.sparse.linalg import cg
 from scipy.spatial import cKDTree
 
 from .geometry import Grid, ParallelGeometry
-from .projector import quadrature_project
+from .projector import (
+    gaussian_chord_footprint,
+    project_centers_1d,
+    quadrature_project,
+    wendland_chord_footprint,
+)
 
 
 class FittedField(ABC):
@@ -173,6 +178,10 @@ class GaussianRBFBasis(_RBFBasisBase):
     def support(self) -> float:
         return self.cutoff * self.width
 
+    def project(self, fitted, geometry, pts_per_panel: int = 3):
+        fp, ext = gaussian_chord_footprint(self.width)
+        return project_centers_1d(fitted.centers, fitted.coeffs, fp, ext, geometry)
+
 
 class WendlandRBFBasis(_RBFBasisBase):
     """Wendland C2 kernel: (1 - r/rho)^4 (4 r/rho + 1) on [0, rho]."""
@@ -190,3 +199,7 @@ class WendlandRBFBasis(_RBFBasisBase):
     @property
     def support(self) -> float:
         return self.radius
+
+    def project(self, fitted, geometry, pts_per_panel: int = 3):
+        fp, ext = wendland_chord_footprint(self.radius)
+        return project_centers_1d(fitted.centers, fitted.coeffs, fp, ext, geometry)
