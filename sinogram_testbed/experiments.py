@@ -117,9 +117,13 @@ def _metrics_row(
 def run_cell(geometry_name, d, phantom, bases, cfg: BenchmarkConfig) -> list:
     geo = cfg.geometry()
     grid = cfg.grid()
+    # Finite-sheet endpoint kinks (C1 breaks in the distance field) limit
+    # composite GL to algebraic convergence on grazing rays (~3e-4 observed
+    # for arcs); genuine under-resolution shows at 1e-2+. Gate at 5e-4:
+    # above the kink floor, well below the 1e-3 metric tolerances.
     check_quadrature_convergence(
         phantom.evaluate, geo, angle_indices=[0, geo.n_angles // 2],
-        pts_per_panel=cfg.pts_per_panel,
+        tol=5e-4, pts_per_panel=cfg.pts_per_panel,
     )
     gt_sheets = [
         quadrature_project(phantom.sheet_field(i), geo, cfg.pts_per_panel)
