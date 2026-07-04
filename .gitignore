@@ -16,8 +16,6 @@ runs/
 logs/
 
 .env
-*.json
-!requirements.txt
 
 *.tif
 *.tiff

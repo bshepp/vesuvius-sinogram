@@ -85,7 +85,7 @@ Several architectures worth investigating:
 The raw sinogram data is held by:
 
 - **EduceLab**, University of Kentucky
-  - Contact: https://educeLab.case.edu
+  - Website: https://educelab.engr.uky.edu
   - Primary scanning group for the Vesuvius Challenge
   - Has been open about data sharing (released scroll volumes publicly)
 - **Diamond Light Source**, UK
@@ -98,10 +98,10 @@ A formal data access request should include:
 - Publication plans and data handling commitments
 - Offer to share trained models and results back to the community
 
-## Relationship to vesuvius_challenge
+## Relationship to volumen
 
 This project builds on the surface detection work in
-[../vesuvius_challenge](../vesuvius_challenge/):
+[../volumen](../volumen/) (GitHub: [bshepp/volumen](https://github.com/bshepp/volumen)):
 
 - Ground truth labels come from the same competition dataset
 - The voxel volumes used for forward projection are the same training data
@@ -111,8 +111,13 @@ This project builds on the surface detection work in
 
 ## Status
 
-**Pre-development.** This document captures the research direction for
-future work. No code has been written yet.
+**Pre-development.** No code has been written yet. The current research
+direction is captured in
+[vesuvius_pipeline_v3.md](vesuvius_pipeline_v3.md), which supersedes the
+whole-volume segmentation framing above where the two differ: targeted
+touching-sheet separation via continuous-basis reconstruction in
+identified problem regions, combined with point-cloud residual analysis
+(RESIDUALS) and perturbation-based manifold connectivity testing.
 
 ## References
 
@@ -122,4 +127,4 @@ future work. No code has been written yet.
 - Adler, J. & Oktem, O. (2018). "Learned Primal-Dual Reconstruction."
   *IEEE Transactions on Medical Imaging*, 37(6).
 - Vesuvius Challenge: https://scrollprize.org
-- EduceLab scroll data: https://educeLab.case.edu
+- EduceLab: https://educelab.engr.uky.edu

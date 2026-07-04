@@ -20,7 +20,9 @@ feasible and produces results comparable to voxel-based detection.
    500 angles, 0-180 degrees)
 3. Train a 2D U-Net on sinogram patches to predict surface membership
 4. Back-project predictions to 3D and evaluate against ground truth
-5. Compare Dice score to the voxel-based V2 model (baseline: 0.409 private LB)
+5. Compare Dice score to the voxel-based V2 model (0.390 public /
+   0.409 private LB as submission V5; best volumen submission: 0.433
+   public / 0.449 private)
 
 **Expected outcome**: Comparable or slightly worse performance, since
 synthetic sinograms contain no more information than the voxels they
@@ -79,7 +81,7 @@ tightly compressed (spacing < 10 voxels) or where contrast is lowest.
   projection angles than standard reconstruction requires? This would
   enable faster scanning with less radiation exposure.
 - **Multi-scale in sinogram space**: The V3 multi-scale architecture
-  from vesuvius_challenge worked at multiple patch sizes in voxel space.
+  from volumen worked at multiple patch sizes in voxel space.
   What's the analog in sinogram space?
 
 ## Potential Impact

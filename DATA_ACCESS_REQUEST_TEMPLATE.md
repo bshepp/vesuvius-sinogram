@@ -60,9 +60,9 @@ where adjacent layers have nearly identical X-ray absorption.
 
 I have been working on the Vesuvius Challenge surface detection task
 using voxel-based deep learning (3D U-Net variants with deep supervision
-and multi-scale fusion). My best model achieves a 0.390 Dice score on
-the private leaderboard. This work is documented at:
-[GitHub repository URL]
+and multi-scale fusion). My best submission achieves a 0.449 Dice score
+on the private leaderboard (0.433 public). This work is documented at:
+https://github.com/bshepp/volumen
 
 I am eager to explore whether the raw measurement data can push
 detection accuracy further, especially on the challenging regions where

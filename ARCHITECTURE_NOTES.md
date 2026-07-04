@@ -124,7 +124,7 @@ detector's vertical axis.
 This sinusoidal structure is important for architecture design — the
 model needs to learn or be told about this geometry.
 
-## Lessons from vesuvius_challenge to Carry Forward
+## Lessons from volumen to Carry Forward
 
 From the voxel-based pipeline work:
 
