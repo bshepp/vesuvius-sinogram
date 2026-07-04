@@ -57,6 +57,14 @@ def test_convergence_check_passes_for_smooth_field():
     assert err < 1e-4
 
 
+def test_convergence_check_raises_for_underresolved_field():
+    def wiggly(pts):
+        return np.sin(50.0 * pts[..., 0]) * np.sin(50.0 * pts[..., 1])
+
+    with pytest.raises(FloatingPointError):
+        check_quadrature_convergence(wiggly, GEO, angle_indices=[3], tol=1e-10)
+
+
 def test_poisson_noise_deterministic_and_unbiased():
     sino = np.full((4, 8), 0.5)
     rng1 = np.random.default_rng(0)

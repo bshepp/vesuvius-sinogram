@@ -75,6 +75,8 @@ def apply_poisson_noise(sino: np.ndarray, i0: float, rng: np.random.Generator) -
     counts = rng.poisson(i0 * np.exp(-sino)).astype(float)
     counts = np.maximum(counts, 1.0)  # avoid log(0) on zero-count bins
     noisy = -np.log(counts / i0)
+    # Defensive: unreachable for finite inputs (counts are clamped >= 1),
+    # kept per the project-wide finite-output guarantee.
     if not np.all(np.isfinite(noisy)):
         raise FloatingPointError("non-finite values in noisy sinogram")
     return noisy
