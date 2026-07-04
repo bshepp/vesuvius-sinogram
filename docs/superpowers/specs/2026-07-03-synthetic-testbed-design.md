@@ -70,7 +70,7 @@ rasterization — roughly 100× faster than quadrature, and doubles as an
 independent oracle for the quadrature projector (both paths must agree on
 the same fitted field; asserted in tests). Benchmark runs use a 250-angle
 profile (geometry default remains 500); all run parameters are recorded in
-the results header.
+the results header. FBP for the reconstruction-fidelity metric is implemented in-package (ramp filter + backprojection matched to our conventions) instead of `skimage.iradon`, whose image-axis conventions differ from ours; the forward cross-check against scikit-image remains.
 
 ## Conventions
 
