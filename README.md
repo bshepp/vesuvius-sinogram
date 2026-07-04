@@ -118,6 +118,8 @@ whole-volume segmentation framing above where the two differ: targeted
 touching-sheet separation via continuous-basis reconstruction in
 identified problem regions, combined with point-cloud residual analysis
 (RESIDUALS) and perturbation-based manifold connectivity testing.
+Phase-1 synthetic testbed implemented in `sinogram_testbed/` — run
+`python run_benchmark.py`; latest results in `docs/`.
 
 ## References
 
