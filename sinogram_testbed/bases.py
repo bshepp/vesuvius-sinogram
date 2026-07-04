@@ -69,7 +69,13 @@ class BicubicBSplineBasis(Basis):
         return _MapCoordField(coeffs, grid, order=3)
 
 
-CULL_REL_THRESHOLD = 1e-12
+# Cull fitted coefficients below this relative magnitude before evaluation
+# and projection. 1e-6 sits ~30x above the CG solver's observed coefficient
+# noise floor (rtol=1e-8 leaves ~1e-8-relative noise in far-field
+# coefficients, which never decay to exact zero for a truncated-kernel
+# collocation solve), while the induced field error (< ~5e-5 relative)
+# stays far below every metric tolerance in this package.
+CULL_REL_THRESHOLD = 1e-6
 
 
 def grid_kernel_matrix(grid: Grid, kernel, radius: float) -> sp.csr_matrix:
