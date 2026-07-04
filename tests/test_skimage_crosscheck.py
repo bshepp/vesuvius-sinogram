@@ -30,4 +30,8 @@ def test_quadrature_matches_skimage_on_supersampled_grid():
         err_num += float(np.sum((ours - sk[:, j]) ** 2))
         err_den += float(np.sum(sk[:, j] ** 2))
     rel_l2 = np.sqrt(err_num / err_den)
+    # Observed aggregate rel L2 ~0.015 (margin is thinner than it looks:
+    # the 90-degree axis-aligned angle alone measures ~0.022 and is diluted
+    # by the better-behaved oblique angles). If this starts failing after a
+    # phantom/quadrature/skimage change, check per-angle errors first.
     assert rel_l2 < 0.02, f"cross-check rel L2 {rel_l2:.4f}"
