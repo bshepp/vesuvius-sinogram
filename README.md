@@ -130,3 +130,7 @@ Phase-1 synthetic testbed implemented in `sinogram_testbed/` — run
   *IEEE Transactions on Medical Imaging*, 37(6).
 - Vesuvius Challenge: https://scrollprize.org
 - EduceLab: https://educelab.engr.uky.edu
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE). Copyright 2026 Brian Sheppard.
