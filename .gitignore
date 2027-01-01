@@ -16,6 +16,8 @@ runs/
 logs/
 
 .env
+.venv/
+venv/
 
 *.tif
 *.tiff

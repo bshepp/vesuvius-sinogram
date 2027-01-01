@@ -5,7 +5,6 @@ from sinogram_testbed.phantoms import (
     StraightSheet,
     arc_sheets,
     converging_sheets,
-    crossing_sheets,
     local_separation_cells,
     parallel_sheets,
 )

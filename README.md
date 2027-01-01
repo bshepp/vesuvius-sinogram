@@ -121,6 +121,22 @@ identified problem regions, combined with point-cloud residual analysis
 Phase-1 synthetic testbed implemented in `sinogram_testbed/` — run
 `python run_benchmark.py`; latest results in `docs/`.
 
+## Setup, tests and benchmark
+
+Python 3.10 or newer. Everything runs on the CPU and needs no scan data.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows; on macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m pytest                 # about a minute
+python run_benchmark.py --fast   # reduced scale, written to results/benchmark
+python run_benchmark.py --out results/full   # full scale, about half an hour
+```
+
+`results/` is not tracked by git.
+
 ## References
 
 - Natterer, F. (2001). *The Mathematics of Computerized Tomography*. SIAM.
