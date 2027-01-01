@@ -19,8 +19,8 @@
 > the narrowest one (w=0.5). `hf_retention` for the grid bases also changes. Bilinear still
 > does not resolve the two sheets on arcs at d = 3.0 (fraction 0.19).
 >
-> Only some cells were rerun, without the FBP metric: d = 1.0 on all geometries, d = 2.0 on
-> parallel, and d = 3.0 on parallel, arcs and converging. The `d_min` result did not change
+> Only 10 of the 28 cells were rerun, without the FBP metric: d = 1.0 and 3.0 on all
+> geometries, and d = 2.0 on parallel and arcs. The `d_min` result did not change
 > in any of them. The rest of this report is the original text and still needs a full rerun.
 
 Full-scale run of the Phase-1 synthetic touching-sheet benchmark
