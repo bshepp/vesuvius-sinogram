@@ -1,5 +1,28 @@
 # Sinogram testbed benchmark report
 
+> **Correction, 2027-01-01: the bilinear and bicubic results below are wrong.** The two
+> grid bases were mirrored beyond the edge of the grid, and the benchmark's rays reach past
+> that edge, so their projections included ghost copies of the sheets. The code is fixed.
+> The RBF and ground-truth rows are not affected.
+>
+> `rel_l2` at d = 1.0, full-scale parameters. The RBF column is from the original run.
+>
+> | geometry | bilinear, was | bilinear, fixed | bicubic, was | bicubic, fixed | best RBF |
+> |---|---|---|---|---|---|
+> | parallel | 0.468 | 0.038 | 0.471 | 0.003 | 0.006 |
+> | arcs | 0.963 | 0.034 | 0.973 | 0.005 | 0.005 |
+> | converging | 0.203 | 0.055 | 0.197 | 0.018 | 0.013 |
+> | crossing | 0.200 | 0.045 | 0.196 | 0.008 | 0.009 |
+>
+> So the statement below that the grid bases are 1–2 orders of magnitude worse than the
+> RBFs does not hold. Bicubic is about as accurate as the best RBF, and bilinear is close to
+> the narrowest one (w=0.5). `hf_retention` for the grid bases also changes. Bilinear still
+> does not resolve the two sheets on arcs at d = 3.0 (fraction 0.19).
+>
+> Only some cells were rerun, without the FBP metric: d = 1.0 on all geometries, d = 2.0 on
+> parallel, and d = 3.0 on parallel, arcs and converging. The `d_min` result did not change
+> in any of them. The rest of this report is the original text and still needs a full rerun.
+
 Full-scale run of the Phase-1 synthetic touching-sheet benchmark
 (`python run_benchmark.py --out results/full`), completed 2026-07-04.
 Wall time approximately 31.5 minutes (28 cells, launched 23:54, results
