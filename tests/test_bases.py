@@ -1,6 +1,9 @@
 import numpy as np
+import pytest
 from sinogram_testbed.geometry import Grid, ParallelGeometry
 from sinogram_testbed.bases import BicubicBSplineBasis, BilinearBasis
+from sinogram_testbed.phantoms import StraightSheet, arc_sheets
+from sinogram_testbed.projector import quadrature_project
 
 GRID = Grid(n=64, pitch=1.0)
 
@@ -62,3 +65,26 @@ def test_default_project_uses_quadrature():
     sino = basis.project(f, geo)
     assert sino.shape == (4, 11)
     assert np.all(np.isfinite(sino)) and sino.max() > 0
+
+
+@pytest.mark.parametrize("basis", [BilinearBasis(), BicubicBSplineBasis()])
+def test_grid_bases_are_zero_outside_the_grid(basis):
+    # The sheet ends 3 voxels from the edge. Extrapolating by mirroring would put a
+    # copy of it just outside, where rays of a detector wider than the grid still pass.
+    grid = Grid(n=64)
+    sheet = StraightSheet(p0=(-20.0, 29.0), p1=(20.0, 29.0))
+    fitted = basis.fit(sheet.evaluate(grid.sample_points()), grid)
+    outside = np.array([[0.0, 35.0], [0.0, 33.0], [40.0, 0.0], [-45.0, -45.0]])
+    assert np.all(fitted.evaluate(outside) == 0.0)
+    assert fitted.evaluate(np.array([[0.0, 29.0]]))[0] > 0.5
+
+
+def test_grid_basis_projection_has_no_ghost_sheets():
+    # r_max reaches past the corner of the grid, as in the benchmark's default geometry.
+    grid = Grid(n=128)
+    geometry = ParallelGeometry(n_angles=12, n_bins=183, r_max=91.0)
+    phantom = arc_sheets(1.0, radius=40.0)
+    truth = quadrature_project(phantom.evaluate, geometry)
+    basis = BicubicBSplineBasis()
+    sino = basis.project(basis.fit(phantom.evaluate(grid.sample_points()), grid), geometry)
+    assert np.linalg.norm(sino - truth) / np.linalg.norm(truth) < 0.02

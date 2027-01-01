@@ -54,7 +54,11 @@ class _MapCoordField(FittedField):
         out = ndi.map_coordinates(
             self.coeffs, coords, order=self.order, mode="mirror", prefilter=False
         )
-        return out.reshape(pts.shape[:-1])
+        # "mirror" is right for the spline's edge coefficients but not outside the grid:
+        # there it repeats the sheets, and rays of a detector wider than the grid would
+        # integrate those copies. The field is zero outside, as it is for the RBF bases.
+        inside = np.all(np.abs(pts) <= self.grid.half, axis=-1)
+        return np.where(inside, out.reshape(pts.shape[:-1]), 0.0)
 
 
 class BilinearBasis(Basis):
